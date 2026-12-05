@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Packaging dan installer (Windows)
 
 Hasil akhir: `dist_installer\NFreeVo-Setup-0.9.0.exe`. Installer ini dipasang per pengguna ke
@@ -58,3 +59,8 @@ Skrip membuat virtualenv `.venv-build`, memasang dependensi, menjalankan PyInsta
 - Lisensi proyek masih "pending" (lihat `LICENSE`), jadi installer tidak menampilkan halaman lisensi.
   Sebelum didistribusikan, penuhi kewajiban PySide6 (LGPL) di `THIRD_PARTY.md`.
 - Asosiasi `.qdaproj` tidak dipasang: `app.py` belum membaca argumen berkas saat dibuka.
+=======
+# Packaging
+
+Konfigurasi PyInstaller `onedir` dan panduan build Windows dikerjakan pada Milestone 5.
+>>>>>>> 7130b88fa9b3162c3ce7a5a157172b19a54944a0
