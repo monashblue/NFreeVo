@@ -1,83 +1,183 @@
-# NFreeVo 0.9.0 - Milestone 6
 
-Aplikasi desktop offline analisis data kualitatif berbasis Python, PySide6, dan SQLite.
+# NFreeVo
 
-## Menjalankan dari source (Windows PowerShell)
+### Free and Open-Source Qualitative Data Analysis Software
 
-```powershell
-py -3.11 -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -e ".[import,export,dev]"
-python -m qdapp
+NFreeVo adalah aplikasi desktop untuk membantu proses analisis data kualitatif melalui lingkungan kerja yang terstruktur, praktis, dan mudah digunakan.
+
+NFreeVo dikembangkan sebagai alternatif perangkat lunak analisis data kualitatif dengan mengadaptasi konsep dan alur kerja yang umum digunakan dalam penelitian kualitatif.
+
+Aplikasi ini dirancang untuk mendukung mahasiswa, peneliti, akademisi, dan pengguna lain dalam mengelola serta menganalisis data penelitian.
+
+---
+
+## About NFreeVo
+
+Dalam penelitian kualitatif, proses pengolahan data membutuhkan ketelitian, konsistensi, dan pengelolaan informasi yang baik.
+
+NFreeVo hadir sebagai upaya menyediakan perangkat bantu analisis kualitatif dalam bentuk aplikasi desktop yang dikembangkan secara independen.
+
+Fokus pengembangan NFreeVo meliputi:
+
+- Kemudahan penggunaan.
+- Pengelolaan data penelitian yang terstruktur.
+- Lingkungan kerja analisis yang terintegrasi.
+- Pengembangan fitur secara modular.
+- Pengalaman pengguna yang intuitif.
+
+## Features
+
+NFreeVo dikembangkan untuk mendukung berbagai kebutuhan analisis data kualitatif.
+
+Fitur dan modul yang dikembangkan meliputi:
+
+- **Project Management** — pengelolaan proyek penelitian.
+- **Data Management** — pengorganisasian data penelitian.
+- **Qualitative Coding** — proses pengodean data kualitatif.
+- **Memo Management** — pencatatan memo dan pemikiran analitis.
+- **Document Analysis** — dukungan terhadap proses analisis dokumen.
+- **Reporting** — penyusunan dan ekspor laporan analisis.
+
+Ketersediaan dan cakupan setiap fitur mengikuti versi aplikasi yang digunakan.
+
+## Technology Stack
+
+NFreeVo dikembangkan menggunakan teknologi berikut:
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| PySide6 | Desktop graphical user interface |
+| Qt | Application interface framework |
+| Pytest | Automated testing |
+| PyInstaller | Application packaging |
+
+## System Requirements
+
+Persyaratan lingkungan aplikasi:
+
+- Operating System: Windows 10/11 (pengujian utama).
+- Python: Sesuai versi yang didukung oleh dependencies proyek.
+- RAM: Disarankan minimal 4 GB.
+- Storage: Menyesuaikan kebutuhan proyek dan data penelitian.
+
+**Note:** Kompatibilitas dengan macOS dan Linux masih perlu melalui pengujian tersendiri.
+
+## Installation
+
+### Option 1 — Windows Executable
+
+1. Buka halaman [Releases](../../releases).
+2. Unduh versi NFreeVo yang tersedia.
+3. Ekstrak file jika didistribusikan dalam bentuk ZIP.
+4. Jalankan executable NFreeVo.
+5. Ikuti petunjuk penggunaan aplikasi.
+
+### Option 2 — Run from Source
+
+Clone repository:
+
+```bash
+git clone https://github.com/USERNAME/NFreeVo.git
 ```
 
-Jika Python Launcher tidak tersedia, ganti `py -3.11` dengan `python`.
+Masuk ke direktori proyek:
 
-## Menjalankan pengujian
+```bash
+cd NFreeVo
+```
+
+Buat virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Aktifkan virtual environment pada Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Jalankan aplikasi menggunakan entry point yang tersedia pada repository.
+
+> Pastikan nama repository dan perintah entry point disesuaikan dengan struktur source code yang digunakan.
+
+## Development
+
+NFreeVo dikembangkan menggunakan pendekatan modular untuk mempermudah pemeliharaan, pengujian, dan penambahan fitur.
+
+Setiap perubahan dikembangkan secara bertahap melalui milestone.
+
+Untuk menjalankan pengujian:
+
+```bash
 pytest -q
 ```
 
-## Fitur Milestone 3
+## Project Status
 
-- Alur impor TXT UTF-8/UTF-8 BOM dan UTF-16 BOM; Windows-1252 hanya setelah persetujuan pengguna.
-- Pratinjau isi sebelum disimpan ke proyek.
-- Pembaca dokumen hanya-baca dengan pembungkusan baris mengikuti lebar panel.
-- Tipografi pembaca Source Serif 4 pada ukuran awal 14 pt dan kontrol zoom.
-- Seleksi teks dikonversi dari offset UTF-16 Qt ke code point Python, termasuk karakter di luar BMP seperti emoji.
-- Integritas teks diperiksa menggunakan SHA-256 dan panjang konten saat dokumen dibuka.
-- Pengujian UI untuk transkrip panjang, status hanya-baca, ukuran font, pembungkusan baris, dan seleksi emoji.
+**Current Version: v0.9.0**
 
-## Fitur Milestone 2
+NFreeVo berada dalam tahap pengembangan aktif.
 
-- Folder bertingkat: buat, ganti nama, pindahkan, dan hapus folder daun. Folder yang dihapus harus tidak memiliki subfolder; dokumen di dalamnya dipindahkan ke tingkat teratas.
-- Dokumen: impor ke folder aktif, ganti nama, pindahkan folder, dan hapus dengan konfirmasi jumlah coding/kutipan serta anotasi yang ikut terhapus.
-- Penghapusan dokumen membuat cadangan proyek terlebih dahulu.
-- Impor banyak berkas dengan pratinjau dan persetujuan/batal per berkas.
-- DOCX: paragraf dan tabel diproses sesuai urutan body; header, footer, dan catatan kaki dinyatakan tidak diimpor.
-- PDF: ekstraksi lapisan teks; PDF pindaian ditolak dengan pesan khusus.
-- Isi dokumen dinormalisasi dan dikunci setelah impor.
+Pengembangan dilakukan secara bertahap dengan memperhatikan:
 
-## Fitur fondasi Milestone 1
+- Stabilitas aplikasi.
+- Konsistensi penyimpanan data.
+- Keandalan setiap modul.
+- Pengalaman pengguna.
+- Kesiapan distribusi aplikasi.
 
-- Konversi offset code point Unicode dan UTF-16 Qt.
-- Normalisasi teks impor (baris baru, karakter kontrol, surrogate, NFC).
-- Operasi interval gabung, potong, dan coverage.
-- Semua koneksi SQLite melalui `db.connection.connect_db()` dengan `foreign_keys=ON`, `synchronous=FULL`, `journal_mode=DELETE`, dan `busy_timeout`.
-- Lock sidecar eksklusif, backup, validasi proyek, dan pemeriksaan `PRAGMA quick_check`.
+## Roadmap
 
-## Catatan keselamatan data
+Rencana pengembangan NFreeVo:
 
-- Proyek SQLite lokal belum dienkripsi. Siapa pun yang memiliki file `.qdaproj` dapat membacanya.
-- Ekstraksi PDF tidak melakukan OCR dan tidak menjamin urutan kolom kompleks; pratinjau wajib diperiksa pengguna.
-- Uji gulir transkrip panjang tetap perlu dilakukan secara manual pada Windows.
+- [x] Modular application architecture
+- [x] Desktop graphical interface
+- [x] Initial automated testing
+- [x] Application packaging development
+- [ ] Further usability improvements
+- [ ] Extended qualitative analysis capabilities
+- [ ] Cross-platform compatibility testing
+- [ ] Documentation and user guide improvements
+- [ ] Stable release
 
-## Pengujian
+Roadmap dapat berubah mengikuti hasil pengujian dan kebutuhan pengembangan.
 
-```powershell
-python -m compileall -q src tests
-pytest -q
-```
+## Contributing
 
+Kontribusi terhadap pengembangan NFreeVo sangat terbuka.
 
-## Milestone 4 (v0.6.0)\n\n- Hierarchical codebook: create, rename, move, and delete codes.\n- Context menu for code management; deletion creates a database backup first.\n- Coding and uncoding snapshots can be undone during the current session with `Ctrl+Z`.\n- Recent codes can be applied to the current selection with `Ctrl+1` through `Ctrl+9`.\n- Coding ranges remain stored as Python Unicode code-point offsets in SQLite and highlights are rebuilt from persisted rows when a project opens.\n\n\n## Milestone 5 (v0.7.0)\n\n- Retrieval kutipan terpusat melalui `services/retrieval.py` dengan validasi rentang sumber.\n- Ekspor DOCX dan XLSX memakai hasil retrieval yang sama.\n- Uji integrasi memastikan kutipan Unicode/emoji dan posisi sumber tetap tepat serta teks Excel disimpan sebagai teks literal.\n
+Jika ingin berkontribusi:
 
-## Milestone 6 (v0.9.0)
+1. Fork repository ini.
+2. Buat branch baru untuk perubahan.
+3. Lakukan perubahan dan pengujian.
+4. Ajukan Pull Request dengan penjelasan yang jelas.
 
-- DOCX yang rusak menghasilkan pesan kesalahan yang dapat ditindaklanjuti.
-- PDF yang rusak atau gagal diekstrak menghasilkan pesan yang menyebut berkas/halaman terkait.
-- Ekstraksi PDF menutup objek halaman dan text page meskipun proses gagal.
-- Pratinjau PDF menampilkan catatan bahwa OCR tidak dilakukan dan tata letak kompleks perlu diperiksa.
-- Pengujian integrasi mencakup DOCX rusak, PDF rusak, PDF multi-halaman, batas halaman, dan catatan pratinjau.
+Pastikan perubahan tidak merusak fungsi yang sudah tersedia.
 
+## Disclaimer
 
-## Milestone 7 — Memo, anotasi, pencarian, dan frekuensi
+NFreeVo merupakan proyek perangkat lunak independen.
 
-- Memo analitis per dokumen disimpan otomatis di database proyek.
-- Anotasi terikat pada rentang teks dengan offset code point Unicode; anotasi dapat dibuat, dibuka kembali pada posisi sumber, diedit, dan dihapus.
-- Pencarian literal kata/frasa lintas dokumen menampilkan posisi half-open `[start, end)` dan konteks.
-- Frekuensi kata mendukung stopword proyek; frekuensi coding menampilkan jumlah references, dokumen, dan karakter yang dikode.
-- Isi dokumen sumber tetap immutable.
+NFreeVo bukan produk resmi, afiliasi, atau bagian dari NVivo maupun Lumivero.
+
+Nama NVivo digunakan hanya sebagai referensi kategori perangkat lunak analisis data kualitatif.
+
+## License
+
+Lisensi proyek belum ditetapkan.
+
+Ketentuan penggunaan, distribusi, dan modifikasi akan mengikuti lisensi yang nantinya dipilih oleh pengembang.
+
+---
+
+**NFreeVo — Making Qualitative Data Analysis More Accessible.**
