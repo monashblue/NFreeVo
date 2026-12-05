@@ -174,9 +174,11 @@ Nama NVivo digunakan hanya sebagai referensi kategori perangkat lunak analisis d
 
 ## License
 
-Lisensi proyek belum ditetapkan.
+NFreeVo is licensed under the [MIT License](LICENSE).
 
-Ketentuan penggunaan, distribusi, dan modifikasi akan mengikuti lisensi yang nantinya dipilih oleh pengembang.
+You are free to use, copy, modify, merge, publish, distribute, sublicense, and sell copies of this software, subject to the conditions of the MIT License.
+
+See the [LICENSE](LICENSE) file for the full license text.
 
 ---
 
