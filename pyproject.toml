@@ -7,7 +7,7 @@ name = "nfreevo"
 <<<<<<< HEAD
 version = "0.9.1"
 =======
-version = "0.9.0"
+version = "0.9.1"
 >>>>>>> bc84f0dd8a41a3be3f0477d9bf5e9687b1f4934b
 description = "Offline qualitative data analysis desktop application"
 readme = "README.md"
