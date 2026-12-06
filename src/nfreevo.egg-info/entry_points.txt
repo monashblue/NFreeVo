@@ -1,0 +1,2 @@
+[console_scripts]
+nfreevo = qdapp.app:main

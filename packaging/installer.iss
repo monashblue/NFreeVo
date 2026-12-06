@@ -2,7 +2,11 @@
 ; Compile with: ISCC.exe packaging\installer.iss   (after PyInstaller has built dist\NFreeVo.exe)
 
 #define AppName "NFreeVo"
+<<<<<<< HEAD
 #define AppVersion "0.9.1"
+=======
+#define AppVersion "0.9.0"
+>>>>>>> bc84f0dd8a41a3be3f0477d9bf5e9687b1f4934b
 #define AppPublisher "NFreeVo contributors"
 #define AppExe "NFreeVo.exe"
 

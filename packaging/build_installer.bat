@@ -37,7 +37,11 @@ if not defined ISCC (
 if errorlevel 1 goto :fail
 
 echo.
+<<<<<<< HEAD
 echo Done: dist_installer\NFreeVo-Setup-0.9.1.exe
+=======
+echo Done: dist_installer\NFreeVo-Setup-0.9.0.exe
+>>>>>>> bc84f0dd8a41a3be3f0477d9bf5e9687b1f4934b
 pause
 exit /b 0
 

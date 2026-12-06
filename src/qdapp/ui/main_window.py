@@ -20,7 +20,11 @@ from qdapp.services.folders import list_folders, create_folder, rename_folder, m
 from qdapp.services.documents import rename_document, move_document, document_delete_impact, delete_document
 from qdapp.services.projects import (create_project, validate_project, PROJECT_EXTENSION,
     warn_if_cloud_synced, get_project_properties, update_project_properties)
+<<<<<<< HEAD
 from qdapp.services.coding import add_coding, code_in_vivo, uncode, CodingUndoManager
+=======
+from qdapp.services.coding import add_coding, uncode, CodingUndoManager
+>>>>>>> bc84f0dd8a41a3be3f0477d9bf5e9687b1f4934b
 from qdapp.services.codebook import create_code as service_create_code, rename_code as service_rename_code, move_code as service_move_code, delete_code as service_delete_code
 from qdapp.services.annotations import list_annotations, create_annotation, update_annotation, delete_annotation
 from qdapp.services.search import search_documents as service_search_documents
@@ -38,7 +42,11 @@ from qdapp.ui.dialogs.project import CreateProjectDialog
 from qdapp.ui.dialogs.import_preview import ImportPreviewDialog
 
 APP_NAME = "NFreeVo"
+<<<<<<< HEAD
 APP_VERSION = "0.9.1"
+=======
+APP_VERSION = "0.9.0"
+>>>>>>> bc84f0dd8a41a3be3f0477d9bf5e9687b1f4934b
 ASSET_DIR = Path(__file__).resolve().parents[1] / "assets"
 
 
@@ -290,7 +298,10 @@ class NFreeVoWindow(QMainWindow):
 
         menu_edit = self.menuBar().addMenu("Edit")
         self._action(menu_edit, "Beri kode pada seleksi", "Ctrl+E", self.code_selection)
+<<<<<<< HEAD
         self._action(menu_edit, "Beri kode in vivo pada seleksi", "Ctrl+Shift+E", self.code_in_vivo_selection)
+=======
+>>>>>>> bc84f0dd8a41a3be3f0477d9bf5e9687b1f4934b
         self._action(menu_edit, "Uncode pada seleksi", "Ctrl+Shift+U", self.uncode_selection)
         self._action(menu_edit, "Urungkan coding terakhir", "Ctrl+Z", self.undo_coding)
         menu_codes = self.menuBar().addMenu("Kode")
@@ -1077,10 +1088,25 @@ class NFreeVoWindow(QMainWindow):
     def code_selection(self):
         if not self._require_project():
             return
+<<<<<<< HEAD
         selected = self._selected_range()
         if not selected:
             return
         start, end = selected
+=======
+        if not self.current_document_id:
+            QMessageBox.information(self, "Pilih dokumen", "Pilih dokumen terlebih dahulu.")
+            return
+        cursor = self.reader.textCursor()
+        if not cursor.hasSelection():
+            QMessageBox.information(self, "Seleksi kosong", "Blok bagian transkrip yang akan diberi kode.")
+            return
+        omap = self.reader._offset_map
+        start = omap.from_qt(min(cursor.anchor(), cursor.position()))
+        end = omap.from_qt(max(cursor.anchor(), cursor.position()))
+        if end <= start:
+            return
+>>>>>>> bc84f0dd8a41a3be3f0477d9bf5e9687b1f4934b
         codes = self.conn.execute("SELECT id,name FROM code ORDER BY name COLLATE NOCASE").fetchall()
         options = [f"{r['name']}  (ID {r['id']})" for r in codes]
         options.append("+ Buat kode baru")
@@ -1094,11 +1120,22 @@ class NFreeVoWindow(QMainWindow):
         try:
             self._coding_undo.capture(self.conn, self.current_document_id, "coding")
             self._add_coding(code_id, start, end)
+<<<<<<< HEAD
             self._after_coding(code_id, "Coding tersimpan.")
+=======
+            self.settings.setValue("recent_code_ids",
+                [code_id] + [x for x in self.settings.value("recent_code_ids", [], type=list) if x != code_id][:8])
+            self.current_code_id = code_id
+            self.refresh_codes()
+            self.refresh_reader_highlights()
+            self.refresh_references()
+            self.statusBar().showMessage("Coding tersimpan.")
+>>>>>>> bc84f0dd8a41a3be3f0477d9bf5e9687b1f4934b
         except Exception as exc:
             self.conn.rollback()
             QMessageBox.critical(self, "Coding gagal", str(exc))
 
+<<<<<<< HEAD
     def code_in_vivo_selection(self):
         if not self._require_project():
             return
@@ -1140,6 +1177,8 @@ class NFreeVoWindow(QMainWindow):
         self.refresh_references()
         self.statusBar().showMessage(message)
 
+=======
+>>>>>>> bc84f0dd8a41a3be3f0477d9bf5e9687b1f4934b
     def _add_coding(self, code_id: int, start: int, end: int):
         add_coding(self.conn, self.current_document_id, code_id, start, end)
 

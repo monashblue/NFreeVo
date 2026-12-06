@@ -1,8 +1,11 @@
 from qdapp.core.intervals import merge_intervals, subtract_interval
+<<<<<<< HEAD
 from qdapp.core.textnorm import normalize_metadata
 from qdapp.services.codebook import create_code
 
 IN_VIVO_MAX_NAME = 80
+=======
+>>>>>>> bc84f0dd8a41a3be3f0477d9bf5e9687b1f4934b
 
 
 class CodingUndoManager:
@@ -50,6 +53,7 @@ def add_coding(conn, document_id, code_id, start, end):
         )
 
 
+<<<<<<< HEAD
 def code_in_vivo(conn, document_id, start, end, color="#8B7BA8"):
     """Code [start, end) with a top-level code named after the selected text.
 
@@ -71,6 +75,8 @@ def code_in_vivo(conn, document_id, start, end, color="#8B7BA8"):
     return code_id, row is None
 
 
+=======
+>>>>>>> bc84f0dd8a41a3be3f0477d9bf5e9687b1f4934b
 def uncode(conn, document_id, code_id, start, end):
     if end <= start or start < 0:
         raise ValueError("Rentang uncode tidak valid.")
